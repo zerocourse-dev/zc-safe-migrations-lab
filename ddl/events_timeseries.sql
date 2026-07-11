@@ -1,0 +1,14 @@
+-- Task 11: the time-series events table.
+--
+-- Build a RANGE-partitioned `events_ts` table with at least two concrete
+-- partitions and a BRIN index on occurred_at. The spec introspects the
+-- catalog, so the shape matters:
+--
+--   * events_ts must be a partitioned table (PARTITION BY RANGE (...))
+--   * at least two child partitions must exist
+--   * a BRIN index must cover occurred_at (on the parent or partitions)
+--
+-- Suggested columns: id, user_id, kind, payload jsonb, occurred_at.
+--
+-- Write your DDL below. Every statement runs once per test setup, so keep
+-- it idempotent (DROP ... IF EXISTS first, or CREATE ... IF NOT EXISTS).
